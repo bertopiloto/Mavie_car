@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Mavie · Segurança no Carro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            font-family: -apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f5f0f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 16px;
+        }
+
+        .app {
+            max-width: 400px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(255, 192, 203, 0.3);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Header com gradiente suave */
+        .header {
+            background: linear-gradient(165deg, #fff9fb 0%, #fff0f5 100%);
+            padding: 28px 24px 40px 24px;
+            border-bottom: 1px solid rgba(255, 192, 203, 0.3);
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: linear-gradient(to bottom, #fff0f5, transparent);
+            pointer-events: none;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #ff85a1, #ff4d6d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .date-badge {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #ff4d6d;
+            border: 1px solid rgba(255, 77, 109, 0.2);
+            box-shadow: 0 4px 12px rgba(255, 77, 109, 0.1);
+        }
+
+        /* Foto da Mavie - estilo premium */
+        .baby-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 8px;
+        }
+
+        .avatar-frame {
+            width: 90px;
+            height: 90px;
+            border-radius: 40px 40px 40px 12px;
+            background: linear-gradient(145deg, #ffb6c1, #ff9eb5);
+            padding: 3px;
+            box-shadow: 0 15px 30px rgba(255, 105, 180, 0.25);
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 38px 38px 38px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            background: linear-gradient(145deg, #fff5f7, #ffffff);
+        }
+
+        .baby-info h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2d1b2e;
+            margin-bottom: 4px;
+            letter-spacing: -0.5px;
+        }
+
+        .baby-info p {
+            color: #ff6b8b;
+            font-weight: 500;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Status Card - super clean */
+        .status-card {
+            background: #ffffff;
+            border-radius: 32px;
+            padding: 24px;
+            margin: 16px 24px 24px 24px;
+            box-shadow: 0 20px 35px -8px rgba(255, 77, 109, 0.15), 0 0 0 1px rgba(255, 192, 203, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .status-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .status-label {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #888;
+        }
+
+        .status-badge {
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .badge-safe {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .badge-warning {
+            background: #ffebee;
+            color: #c62828;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; background: #ffcdd2; }
+        }
+
+        .location-indicator {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #fafafa;
+            padding: 16px;
+            border-radius: 24px;
+            margin-bottom: 16px;
+        }
+
+        .car-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(145deg, #ffdde2, #ffccd4);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .location-text {
+            flex: 1;
+        }
+
+        .location-main {
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+
+        .location-sub {
+            font-size: 13px;
+            color: #888;
+        }
+
+        /* Timer - minimalista porém impactante */
+        .timer-section {
+            background: #0a0a0a;
+            border-radius: 28px;
+            padding: 20px;
+            margin: 8px 24px;
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .timer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .timer-header span {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .timer-value {
+            font-size: 56px;
+            font-weight: 700;
+            color: white;
+            font-feature-settings: "tnum";
+            font-variant-numeric: tabular-nums;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .timer-progress {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff8a5c, #ff4d6d);
+            transition: width 0.3s;
+        }
+
+        .timer-critical .timer-value {
+            color: #ff4d4d;
+            text-shadow: 0 0 20px rgba(255, 77, 77, 0.5);
+        }
+
+        .timer-warning .timer-value {
+            color: #ffb74d;
+        }
+
+        /* Ações - botões lindos */
+        .actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            padding: 24px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 30px;
+            padding: 20px 16px;
+            font-weight: 600;
+            font-size: 17px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 0 0 1px rgba(0, 0, 0, 0.02);
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: #ff4d6d;
+            color: white;
+            box-shadow: 0 15px 25px rgba(255, 77, 109, 0.3);
+        }
+
+        .btn-primary .btn-icon {
+            font-size: 28px;
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #495057;
+        }
+
+        .btn-secondary .btn-icon {
+            font-size: 28px;
+        }
+
+        .btn-large {
+            grid-column: span 2;
+            background: #2d1b2e;
+            color: white;
+            flex-direction: row;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 10px 20px rgba(45, 27, 46, 0.2);
+        }
+
+        .btn-large .btn-icon {
+            font-size: 24px;
+        }
+
+        /* Histórico elegante */
+        .history {
+            padding: 0 24px 24px 24px;
+        }
+
+        .history-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            color: #666;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .history-list {
+            background: #fafafa;
+            border-radius: 24px;
+            padding: 8px;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            background: white;
+            border-radius: 20px;
+            margin: 8px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        .history-time {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .history-duration {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .history-type {
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .type-checkin {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .type-checkout {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        /* Mensagem especial */
+        .special-message {
+            padding: 20px 24px;
+            text-align: center;
+            color: #ff4d6d;
+            font-weight: 600;
+            font-size: 16px;
+            border-top: 1px solid rgba(255, 192, 203, 0.3);
+            background: linear-gradient(to bottom, #fff9fb, white);
+        }
+
+        /* Alertas elegantes */
+        .reminder-bar {
+            background: #2d1b2e;
+            color: #ffdde2;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .reminder-bar i {
+            font-size: 20px;
+        }
+
+        /* Overlay de alerta crítico */
+        .critical-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(198, 40, 40, 0.95);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            padding: 24px;
+        }
+
+        .critical-content {
+            background: white;
+            border-radius: 48px;
+            padding: 40px 24px;
+            text-align: center;
+            max-width: 340px;
+            animation: slideUp 0.5s;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .critical-icon {
+            font-size: 80px;
+            margin-bottom: 24px;
+        }
+
+        .critical-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: #c62828;
+            margin-bottom: 16px;
+        }
+
+        .critical-text {
+            color: #666;
+            margin-bottom: 32px;
+            line-height: 1.5;
+        }
+
+        .critical-btn {
+            background: #c62828;
+            color: white;
+            border: none;
+            padding: 18px 32px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 18px;
+            width: 100%;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- Header premium -->
+        <div class="header">
+            <div class="header-top">
+                <span class="logo">mavie.</span>
+                <span class="date-badge" id="currentDate"></span>
+            </div>
+            
+            <div class="baby-section">
+                <div class="avatar-frame">
+                    <div class="avatar">
+                        👶🏻
+                    </div>
+                </div>
+                <div class="baby-info">
+                    <h2>Mavie</h2>
+                    <p><span>❤️</span> 8 meses • 7.2kg</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status card elegante -->
+        <div class="status-card" id="statusCard">
+            <div class="status-header">
+                <span class="status-label">Status</span>
+                <span class="status-badge badge-safe" id="statusBadge">Fora do carro</span>
+            </div>
+            
+            <div class="location-indicator">
+                <div class="car-icon">
+                    🚗
+                </div>
+                <div class="location-text">
+                    <div class="location-main" id="locationMain">Mavie está em casa</div>
+                    <div class="location-sub" id="locationSub">Última atualização • agora mesmo</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timer elegante (só aparece quando no carro) -->
+        <div class="timer-section" id="timerSection" style="display: none;">
+            <div class="timer-header">
+                <span>⏱️ TEMPO NO CARRO</span>
+                <span id="timerStatus">segura</span>
+            </div>
+            <div class="timer-value" id="timerDisplay">00:00</div>
+            <div class="timer-progress">
+                <div class="progress-bar" id="timerProgress" style="width: 0%;"></div>
+            </div>
+        </div>
+
+        <!-- Botões de ação ultra premium -->
+        <div class="actions">
+            <button class="btn btn-primary" onclick="handleCheckin()" id="checkinBtn">
+                <span class="btn-icon">🚗</span>
+                <span>Check-in</span>
+                <span style="font-size: 13px; opacity: 0.8;">entrar no carro</span>
+            </button>
+            <button class="btn btn-secondary" onclick="handleCheckout()" id="checkoutBtn" disabled style="opacity: 0.5;">
+                <span class="btn-icon">🏠</span>
+                <span>Check-out</span>
+                <span style="font-size: 13px; opacity: 0.8;">sair do carro</span>
+            </button>
+            
+            <button class="btn btn-large" onclick="emergencyReminder()">
+                <span class="btn-icon">🔔</span>
+                <span>Lembrar de mim</span>
+            </button>
+        </div>
+
+        <!-- Histórico recente -->
+        <div class="history">
+            <div class="history-title">
+                <span>📋 Últimos registros</span>
+                <span id="historyCount">0</span>
+            </div>
+            <div class="history-list" id="historyList">
+                <div style="text-align: center; padding: 24px; color: #aaa;">
+                    Nenhum registro ainda
+                </div>
+            </div>
+        </div>
+
+        <!-- Mensagem especial diária -->
+        <div class="special-message" id="specialMessage">
+            💕 Mavie, você é o amor da mamãe 💕
+        </div>
+
+        <!-- Barra de lembrete fixa -->
+        <div class="reminder-bar">
+            <i>⚠️</i>
+            <span>Não esqueça a Mavie no carro</span>
+            <i>⚠️</i>
+        </div>
+    </div>
+
+    <!-- Overlay crítico (aparece quando muito tempo) -->
+    <div class="critical-overlay" id="criticalOverlay">
+        <div class="critical-content">
+            <div class="critical-icon">🚨</div>
+            <div class="critical-title">Mavie no carro!</div>
+            <div class="critical-text" id="criticalText">
+                Já passou de 15 minutos. Verifique agora!
+            </div>
+            <button class="critical-btn" onclick="dismissCritical()">
+                Entendi, vou verificar
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Estado do app
+        let isInCar = false;
+        let checkinTime = null;
+        let history = [];
+        let timerInterval = null;
+        let criticalShown = false;
+
+        // Carrega dados salvos
+        function loadData() {
+            const saved = localStorage.getItem('mavieHistory');
+            if (saved) {
+                history = JSON.parse(saved);
+                updateHistory();
+            }
+            
+            const savedInCar = localStorage.getItem('mavieInCar');
+            if (savedInCar === 'true') {
+                const savedTime = localStorage.getItem('mavieCheckinTime');
+                if (savedTime) {
+                    isInCar = true;
+                    checkinTime = parseInt(savedTime);
+                    updateUI();
+                    startTimer();
+                }
+            }
+
+            // Data atual
+            const date = new Date();
+            document.getElementById('currentDate').textContent = 
+                date.toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' }).toUpperCase();
+        }
+
+        // Check-in
+        function handleCheckin() {
+            if (isInCar) {
+                alert('Mavie já está no carro!');
+                return;
+            }
+
+            isInCar = true;
+            checkinTime = Date.now();
+            criticalShown = false;
+
+            // Salvar
+            localStorage.setItem('mavieInCar', 'true');
+            localStorage.setItem('mavieCheckinTime', checkinTime.toString());
+
+            // Registrar histórico
+            const record = {
+                type: 'checkin',
+                time: Date.now(),
+                timeStr: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+                date: new Date().toLocaleDateString('pt-BR')
+            };
+            history.push(record);
+            localStorage.setItem('mavieHistory', JSON.stringify(history));
+
+            // Feedback
+            if (navigator.vibrate) navigator.vibrate(100);
+
+            updateUI();
+            startTimer();
+
+            // Mensagem especial
+            document.getElementById('specialMessage').textContent = '🚗💕 Mamãe lembrou de mim! 💕🚗';
+        }
+
+        // Check-out
+        function handleCheckout() {
+            if (!isInCar) return;
+
+            const timeInCar = Math.floor((Date.now() - checkinTime) / 1000);
+            const minutes = Math.floor(timeInCar / 60);
+            const seconds = timeInCar % 60;
+
+            isInCar = false;
+
+            // Salvar
+            localStorage.setItem('mavieInCar', 'false');
+            localStorage.removeItem('mavieCheckinTime');
+
+            // Registrar histórico
+            const record = {
+                type: 'checkout',
+                time: Date.now(),
+                timeStr: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+                date: new Date().toLocaleDateString('pt-BR'),
+                duration: `${minutes}m ${seconds}s`
+            };
+            history.push(record);
+            localStorage.setItem('mavieHistory', JSON.stringify(history));
+
+            // Feedback
+            if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+
+            updateUI();
+            stopTimer();
+
+            // Mensagem especial
+            document.getElementById('specialMessage').textContent = '🏠💕 Mavie em casa, segura! 💕🏠';
+            
+            // Fechar overlay se aberto
+            document.getElementById('criticalOverlay').style.display = 'none';
+        }
+
+        // Timer
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            
+            timerInterval = setInterval(() => {
+                if (!isInCar || !checkinTime) return;
+
+                const elapsed = Math.floor((Date.now() - checkinTime) / 1000);
+                const minutes = Math.floor(elapsed / 60);
+                const seconds = elapsed % 60;
+                const elapsedMinutes = minutes + (seconds / 60);
+
+                // Atualiza display
+                const timerDisplay = document.getElementById('timerDisplay');
+                timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+                // Progresso (baseado em 15 min = 100%)
+                const progress = Math.min(100, (elapsedMinutes / 15) * 100);
+                document.getElementById('timerProgress').style.width = `${progress}%`;
+
+                // Alertas baseados no tempo
+                const timerSection = document.getElementById('timerSection');
+                const timerStatus = document.getElementById('timerStatus');
+
+                if (elapsedMinutes >= 15) {
+                    timerSection.classList.add('timer-critical');
+                    timerSection.classList.remove('timer-warning');
+                    timerStatus.textContent = 'CRÍTICO!';
+                    timerStatus.style.color = '#ff4d4d';
+                    
+                    // Mostra overlay crítico se ainda não mostrou
+                    if (!criticalShown) {
+                        document.getElementById('criticalOverlay').style.display = 'flex';
+                        criticalShown = true;
+                        if (navigator.vibrate) navigator.vibrate([500, 200, 500, 200, 500]);
+                    }
+                } else if (elapsedMinutes >= 10) {
+                    timerSection.classList.add('timer-warning');
+                    timerSection.classList.remove('timer-critical');
+                    timerStatus.textContent = 'atenção';
+                    timerStatus.style.color = '#ffb74d';
+                } else {
+                    timerSection.classList.remove('timer-warning', 'timer-critical');
+                    timerStatus.textContent = 'segura';
+                    timerStatus.style.color = 'rgba(255,255,255,0.6)';
+                }
+
+                // Atualiza status badge em tempo real
+                updateStatusBadge();
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        // Atualiza UI
+        function updateUI() {
+            // Status badge
+            const badge = document.getElementById('statusBadge');
+            const locationMain = document.getElementById('locationMain');
+            const locationSub = document.getElementById('locationSub');
+            const timerSection = document.getElementById('timerSection');
+            const checkinBtn = document.getElementById('checkinBtn');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+
+            if (isInCar) {
+                badge.textContent = '⚠️ NO CARRO';
+                badge.className = 'status-badge badge-warning';
+                locationMain.textContent = 'Mavie está no carro';
+                locationSub.textContent = 'Não esquecer de tirar!';
+                timerSection.style.display = 'block';
+                
+                checkinBtn.disabled = true;
+                checkinBtn.style.opacity = '0.5';
+                checkoutBtn.disabled = false;
+                checkoutBtn.style.opacity = '1';
+            } else {
+                badge.textContent = '✓ FORA DO CARRO';
+                badge.className = 'status-badge badge-safe';
+                locationMain.textContent = 'Mavie está em casa';
+                locationSub.textContent = 'Segura e feliz';
+                timerSection.style.display = 'none';
+                
+                checkinBtn.disabled = false;
+                checkinBtn.style.opacity = '1';
+                checkoutBtn.disabled = true;
+                checkoutBtn.style.opacity = '0.5';
+            }
+
+            updateHistory();
+        }
+
+        function updateStatusBadge() {
+            if (!isInCar) return;
+            
+            const elapsed = Math.floor((Date.now() - checkinTime) / 1000);
+            const minutes = Math.floor(elapsed / 60);
+            
+            const badge = document.getElementById('statusBadge');
+            if (minutes >= 15) {
+                badge.textContent = '🚨 CRÍTICO';
+                badge.className = 'status-badge badge-warning';
+            } else if (minutes >= 10) {
+                badge.textContent = '⚠️ ATENÇÃO';
+                badge.className = 'status-badge badge-warning';
+            }
+        }
+
+        // Histórico
+        function updateHistory() {
+            const list = document.getElementById('historyList');
+            const count = document.getElementById('historyCount');
+
+            if (history.length === 0) {
+                list.innerHTML = '<div style="text-align: center; padding: 24px; color: #aaa;">Nenhum registro ainda</div>';
+                count.textContent = '0';
+                return;
+            }
+
+            count.textContent = history.length;
+
+            const recent = [...history].reverse().slice(0, 5);
+            list.innerHTML = recent.map(item => {
+                const typeClass = item.type === 'checkin' ? 'type-checkin' : 'type-checkout';
+                const typeText = item.type === 'checkin' ? 'Entrada 🚗' : 'Saída 🏠';
+                const duration = item.duration ? ` • ${item.duration}` : '';
+                
+                return `
+                    <div class="history-item">
+                        <div>
+                            <span class="history-time">${item.timeStr}</span>
+                            <span class="history-duration">${duration}</span>
+                        </div>
+                        <span class="history-type ${typeClass}">${typeText}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Lembrete de emergência
+        function emergencyReminder() {
+            const messages = [
+                '🔔 Mavie está no carro? Verifique agora!',
+                '💝 Não esqueça seu tesouro no carro!',
+                '⚠️ Antes de sair, olhe no banco de trás!',
+                '👶 Mavie precisa de você!'
+            ];
+            
+            const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+            
+            if (isInCar) {
+                alert(`🚨 ATENÇÃO! ${randomMsg}`);
+                if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+            } else {
+                alert('✅ Mavie está segura em casa!');
+            }
+        }
+
+        // Fechar overlay crítico
+        function dismissCritical() {
+            document.getElementById('criticalOverlay').style.display = 'none';
+        }
+
+        // Inicialização
+        loadData();
+
+        // Atualiza mensagem especial a cada 10s
+        setInterval(() => {
+            if (!isInCar) {
+                const messages = [
+                    '💕 Mavie, você é o amor da mamãe 💕',
+                    '👶 Nossa princesa mais amada! 👶',
+                    '⭐ Mavie ilumina nossos dias ⭐',
+                    '🍼 Bebê mais preciosa do mundo 🍼'
+                ];
+                const random = messages[Math.floor(Math.random() * messages.length)];
+                document.getElementById('specialMessage').textContent = random;
+            }
+        }, 10000);
+
+        // Previne scroll acidental
+        document.body.addEventListener('touchmove', (e) => {
+            if (e.target.closest('.history-list')) return;
+            e.preventDefault();
+        }, { passive: false });
+    </script>
+</body>
+</html>
